@@ -1,0 +1,677 @@
+[
+  {
+    "scope": {
+      "period": null,
+      "store": null,
+      "category": null,
+      "rows": 32,
+      "revenue": 289290,
+      "cogs": 196438,
+      "profit": 92852
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store;",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММ(P2:P33)\nU3 =СУММ(Q2:Q33)\nU4 =СУММ(R2:R33)\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": null,
+      "category": "Еда",
+      "rows": 16,
+      "revenue": 53250,
+      "cogs": 38950,
+      "profit": 14300
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": null,
+      "category": "Бакалея",
+      "rows": 16,
+      "revenue": 236040,
+      "cogs": 157488,
+      "profit": 78552
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S1",
+      "category": null,
+      "rows": 8,
+      "revenue": 62340,
+      "cogs": 42313,
+      "profit": 20027
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S1';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S1\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S1\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S1\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S1\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S1",
+      "category": "Еда",
+      "rows": 4,
+      "revenue": 11040,
+      "cogs": 8080,
+      "profit": 2960
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S1'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S1",
+      "category": "Бакалея",
+      "rows": 4,
+      "revenue": 51300,
+      "cogs": 34233,
+      "profit": 17067
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S1'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S2",
+      "category": null,
+      "rows": 8,
+      "revenue": 68995,
+      "cogs": 46844,
+      "profit": 22151
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S2';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S2\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S2\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S2\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S2\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S2",
+      "category": "Еда",
+      "rows": 4,
+      "revenue": 12555,
+      "cogs": 9185,
+      "profit": 3370
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S2'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S2",
+      "category": "Бакалея",
+      "rows": 4,
+      "revenue": 56440,
+      "cogs": 37659,
+      "profit": 18781
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S2'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S3",
+      "category": null,
+      "rows": 8,
+      "revenue": 75650,
+      "cogs": 51375,
+      "profit": 24275
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S3';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S3\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S3\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S3\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S3\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S3",
+      "category": "Еда",
+      "rows": 4,
+      "revenue": 14070,
+      "cogs": 10290,
+      "profit": 3780
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S3'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S3",
+      "category": "Бакалея",
+      "rows": 4,
+      "revenue": 61580,
+      "cogs": 41085,
+      "profit": 20495
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S3'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S4",
+      "category": null,
+      "rows": 8,
+      "revenue": 82305,
+      "cogs": 55906,
+      "profit": 26399
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S4';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S4\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S4\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S4\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S4\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S4",
+      "category": "Еда",
+      "rows": 4,
+      "revenue": 15585,
+      "cogs": 11395,
+      "profit": 4190
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S4'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": null,
+      "store": "S4",
+      "category": "Бакалея",
+      "rows": 4,
+      "revenue": 66720,
+      "cogs": 44511,
+      "profit": 22209
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE s.store='S4'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": null,
+      "category": null,
+      "rows": 16,
+      "revenue": 133310,
+      "cogs": 86930,
+      "profit": 46380
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1;",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1)\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1)\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1)\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": null,
+      "category": "Еда",
+      "rows": 8,
+      "revenue": 23130,
+      "cogs": 16330,
+      "profit": 6800
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": null,
+      "category": "Бакалея",
+      "rows": 8,
+      "revenue": 110180,
+      "cogs": 70600,
+      "profit": 39580
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S1",
+      "category": null,
+      "rows": 4,
+      "revenue": 28790,
+      "cogs": 18770,
+      "profit": 10020
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S1';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S1\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S1\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S1\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S1\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S1",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 4770,
+      "cogs": 3370,
+      "profit": 1400
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S1'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S1",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 24020,
+      "cogs": 15400,
+      "profit": 8620
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S1'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S2",
+      "category": null,
+      "rows": 4,
+      "revenue": 31815,
+      "cogs": 20745,
+      "profit": 11070
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S2';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S2\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S2\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S2\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S2\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S2",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 5445,
+      "cogs": 3845,
+      "profit": 1600
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S2'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S2",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 26370,
+      "cogs": 16900,
+      "profit": 9470
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S2'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S3",
+      "category": null,
+      "rows": 4,
+      "revenue": 34840,
+      "cogs": 22720,
+      "profit": 12120
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S3';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S3\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S3\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S3\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S3\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S3",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 6120,
+      "cogs": 4320,
+      "profit": 1800
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S3'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S3",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 28720,
+      "cogs": 18400,
+      "profit": 10320
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S3'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S4",
+      "category": null,
+      "rows": 4,
+      "revenue": 37865,
+      "cogs": 24695,
+      "profit": 13170
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S4';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S4\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S4\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S4\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S4\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S4",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 6795,
+      "cogs": 4795,
+      "profit": 2000
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S4'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 1,
+      "store": "S4",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 31070,
+      "cogs": 19900,
+      "profit": 11170
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=1\n AND s.store='S4'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 1\n            and r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;1;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": null,
+      "category": null,
+      "rows": 16,
+      "revenue": 155980,
+      "cogs": 109508,
+      "profit": 46472
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2;",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2)\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2)\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2)\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": null,
+      "category": "Еда",
+      "rows": 8,
+      "revenue": 30120,
+      "cogs": 22620,
+      "profit": 7500
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": null,
+      "category": "Бакалея",
+      "rows": 8,
+      "revenue": 125860,
+      "cogs": 86888,
+      "profit": 38972
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S1",
+      "category": null,
+      "rows": 4,
+      "revenue": 33550,
+      "cogs": 23543,
+      "profit": 10007
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S1';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S1\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S1\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S1\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S1\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S1",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 6270,
+      "cogs": 4710,
+      "profit": 1560
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S1'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S1",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 27280,
+      "cogs": 18833,
+      "profit": 8447
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S1'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S1\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S1\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S2",
+      "category": null,
+      "rows": 4,
+      "revenue": 37180,
+      "cogs": 26099,
+      "profit": 11081
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S2';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S2\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S2\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S2\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S2\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S2",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 7110,
+      "cogs": 5340,
+      "profit": 1770
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S2'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S2",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 30070,
+      "cogs": 20759,
+      "profit": 9311
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S2'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S2\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S2\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S3",
+      "category": null,
+      "rows": 4,
+      "revenue": 40810,
+      "cogs": 28655,
+      "profit": 12155
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S3';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S3\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S3\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S3\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S3\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S3",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 7950,
+      "cogs": 5970,
+      "profit": 1980
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S3'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S3",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 32860,
+      "cogs": 22685,
+      "profit": 10175
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S3'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S3\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S3\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S4",
+      "category": null,
+      "rows": 4,
+      "revenue": 44440,
+      "cogs": 31211,
+      "profit": 13229
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S4';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S4\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S4\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S4\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S4\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S4",
+      "category": "Еда",
+      "rows": 2,
+      "revenue": 8790,
+      "cogs": 6600,
+      "profit": 2190
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S4'\n AND p.category='Еда';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Еда\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Еда\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  },
+  {
+    "scope": {
+      "period": 2,
+      "store": "S4",
+      "category": "Бакалея",
+      "rows": 2,
+      "revenue": 35650,
+      "cogs": 24611,
+      "profit": 11039
+    },
+    "sql": "SELECT COUNT(*) AS rows,\n SUM(m.qty*m.price) AS revenue,\n SUM(m.qty*m.cost) AS cogs,\n SUM(m.qty*(m.price-m.cost)) AS profit,\n 100.0*SUM(m.qty*(m.price-m.cost))\n   /NULLIF(SUM(m.qty*m.price),0) AS margin_pct\nFROM d2d4_monthly AS m\nJOIN d2d4_product AS p ON m.sku=p.sku\nJOIN d2d4_store AS s ON m.store=s.store\nWHERE m.period=2\n AND s.store='S4'\n AND p.category='Бакалея';",
+    "py": "import csv\nwith open(\"d2d4.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\nselected = [r for r in rows\n            if int(r[\"period\"]) == 2\n            and r[\"store\"] == \"S4\"\n            and r[\"category\"] == \"Бакалея\"]\nrevenue = sum(int(r[\"qty\"])*int(r[\"price\"]) for r in selected)\ncogs = sum(int(r[\"qty\"])*int(r[\"cost\"]) for r in selected)\nprofit = revenue - cogs\nmargin = profit/revenue if revenue else None\nprint(len(selected), revenue, cogs, profit, margin)",
+    "excel": "P2 =H2*I2\nQ2 =H2*J2\nR2 =P2-Q2\n\nU2 =СУММЕСЛИМН(P2:P33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU3 =СУММЕСЛИМН(Q2:Q33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU4 =СУММЕСЛИМН(R2:R33;$B$2:$B$33;2;$C$2:$C$33;\"S4\";$G$2:$G$33;\"Бакалея\")\nU5 =ЕСЛИ(U2=0;\"\";U4/U2)",
+    "dax": "Выручка = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[price])\nСебестоимость = SUMX(d2d4_monthly, d2d4_monthly[qty] * d2d4_monthly[cost])\nПрибыль = [Выручка] - [Себестоимость]\nМаржинальность = DIVIDE([Прибыль], [Выручка])"
+  }
+]

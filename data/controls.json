@@ -1,0 +1,407 @@
+[
+  {
+    "period": null,
+    "store": null,
+    "category": null,
+    "rows": 32,
+    "revenue": 289290,
+    "cogs": 196438,
+    "profit": 92852
+  },
+  {
+    "period": null,
+    "store": null,
+    "category": "Еда",
+    "rows": 16,
+    "revenue": 53250,
+    "cogs": 38950,
+    "profit": 14300
+  },
+  {
+    "period": null,
+    "store": null,
+    "category": "Бакалея",
+    "rows": 16,
+    "revenue": 236040,
+    "cogs": 157488,
+    "profit": 78552
+  },
+  {
+    "period": null,
+    "store": "S1",
+    "category": null,
+    "rows": 8,
+    "revenue": 62340,
+    "cogs": 42313,
+    "profit": 20027
+  },
+  {
+    "period": null,
+    "store": "S1",
+    "category": "Еда",
+    "rows": 4,
+    "revenue": 11040,
+    "cogs": 8080,
+    "profit": 2960
+  },
+  {
+    "period": null,
+    "store": "S1",
+    "category": "Бакалея",
+    "rows": 4,
+    "revenue": 51300,
+    "cogs": 34233,
+    "profit": 17067
+  },
+  {
+    "period": null,
+    "store": "S2",
+    "category": null,
+    "rows": 8,
+    "revenue": 68995,
+    "cogs": 46844,
+    "profit": 22151
+  },
+  {
+    "period": null,
+    "store": "S2",
+    "category": "Еда",
+    "rows": 4,
+    "revenue": 12555,
+    "cogs": 9185,
+    "profit": 3370
+  },
+  {
+    "period": null,
+    "store": "S2",
+    "category": "Бакалея",
+    "rows": 4,
+    "revenue": 56440,
+    "cogs": 37659,
+    "profit": 18781
+  },
+  {
+    "period": null,
+    "store": "S3",
+    "category": null,
+    "rows": 8,
+    "revenue": 75650,
+    "cogs": 51375,
+    "profit": 24275
+  },
+  {
+    "period": null,
+    "store": "S3",
+    "category": "Еда",
+    "rows": 4,
+    "revenue": 14070,
+    "cogs": 10290,
+    "profit": 3780
+  },
+  {
+    "period": null,
+    "store": "S3",
+    "category": "Бакалея",
+    "rows": 4,
+    "revenue": 61580,
+    "cogs": 41085,
+    "profit": 20495
+  },
+  {
+    "period": null,
+    "store": "S4",
+    "category": null,
+    "rows": 8,
+    "revenue": 82305,
+    "cogs": 55906,
+    "profit": 26399
+  },
+  {
+    "period": null,
+    "store": "S4",
+    "category": "Еда",
+    "rows": 4,
+    "revenue": 15585,
+    "cogs": 11395,
+    "profit": 4190
+  },
+  {
+    "period": null,
+    "store": "S4",
+    "category": "Бакалея",
+    "rows": 4,
+    "revenue": 66720,
+    "cogs": 44511,
+    "profit": 22209
+  },
+  {
+    "period": 1,
+    "store": null,
+    "category": null,
+    "rows": 16,
+    "revenue": 133310,
+    "cogs": 86930,
+    "profit": 46380
+  },
+  {
+    "period": 1,
+    "store": null,
+    "category": "Еда",
+    "rows": 8,
+    "revenue": 23130,
+    "cogs": 16330,
+    "profit": 6800
+  },
+  {
+    "period": 1,
+    "store": null,
+    "category": "Бакалея",
+    "rows": 8,
+    "revenue": 110180,
+    "cogs": 70600,
+    "profit": 39580
+  },
+  {
+    "period": 1,
+    "store": "S1",
+    "category": null,
+    "rows": 4,
+    "revenue": 28790,
+    "cogs": 18770,
+    "profit": 10020
+  },
+  {
+    "period": 1,
+    "store": "S1",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 4770,
+    "cogs": 3370,
+    "profit": 1400
+  },
+  {
+    "period": 1,
+    "store": "S1",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 24020,
+    "cogs": 15400,
+    "profit": 8620
+  },
+  {
+    "period": 1,
+    "store": "S2",
+    "category": null,
+    "rows": 4,
+    "revenue": 31815,
+    "cogs": 20745,
+    "profit": 11070
+  },
+  {
+    "period": 1,
+    "store": "S2",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 5445,
+    "cogs": 3845,
+    "profit": 1600
+  },
+  {
+    "period": 1,
+    "store": "S2",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 26370,
+    "cogs": 16900,
+    "profit": 9470
+  },
+  {
+    "period": 1,
+    "store": "S3",
+    "category": null,
+    "rows": 4,
+    "revenue": 34840,
+    "cogs": 22720,
+    "profit": 12120
+  },
+  {
+    "period": 1,
+    "store": "S3",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 6120,
+    "cogs": 4320,
+    "profit": 1800
+  },
+  {
+    "period": 1,
+    "store": "S3",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 28720,
+    "cogs": 18400,
+    "profit": 10320
+  },
+  {
+    "period": 1,
+    "store": "S4",
+    "category": null,
+    "rows": 4,
+    "revenue": 37865,
+    "cogs": 24695,
+    "profit": 13170
+  },
+  {
+    "period": 1,
+    "store": "S4",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 6795,
+    "cogs": 4795,
+    "profit": 2000
+  },
+  {
+    "period": 1,
+    "store": "S4",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 31070,
+    "cogs": 19900,
+    "profit": 11170
+  },
+  {
+    "period": 2,
+    "store": null,
+    "category": null,
+    "rows": 16,
+    "revenue": 155980,
+    "cogs": 109508,
+    "profit": 46472
+  },
+  {
+    "period": 2,
+    "store": null,
+    "category": "Еда",
+    "rows": 8,
+    "revenue": 30120,
+    "cogs": 22620,
+    "profit": 7500
+  },
+  {
+    "period": 2,
+    "store": null,
+    "category": "Бакалея",
+    "rows": 8,
+    "revenue": 125860,
+    "cogs": 86888,
+    "profit": 38972
+  },
+  {
+    "period": 2,
+    "store": "S1",
+    "category": null,
+    "rows": 4,
+    "revenue": 33550,
+    "cogs": 23543,
+    "profit": 10007
+  },
+  {
+    "period": 2,
+    "store": "S1",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 6270,
+    "cogs": 4710,
+    "profit": 1560
+  },
+  {
+    "period": 2,
+    "store": "S1",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 27280,
+    "cogs": 18833,
+    "profit": 8447
+  },
+  {
+    "period": 2,
+    "store": "S2",
+    "category": null,
+    "rows": 4,
+    "revenue": 37180,
+    "cogs": 26099,
+    "profit": 11081
+  },
+  {
+    "period": 2,
+    "store": "S2",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 7110,
+    "cogs": 5340,
+    "profit": 1770
+  },
+  {
+    "period": 2,
+    "store": "S2",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 30070,
+    "cogs": 20759,
+    "profit": 9311
+  },
+  {
+    "period": 2,
+    "store": "S3",
+    "category": null,
+    "rows": 4,
+    "revenue": 40810,
+    "cogs": 28655,
+    "profit": 12155
+  },
+  {
+    "period": 2,
+    "store": "S3",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 7950,
+    "cogs": 5970,
+    "profit": 1980
+  },
+  {
+    "period": 2,
+    "store": "S3",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 32860,
+    "cogs": 22685,
+    "profit": 10175
+  },
+  {
+    "period": 2,
+    "store": "S4",
+    "category": null,
+    "rows": 4,
+    "revenue": 44440,
+    "cogs": 31211,
+    "profit": 13229
+  },
+  {
+    "period": 2,
+    "store": "S4",
+    "category": "Еда",
+    "rows": 2,
+    "revenue": 8790,
+    "cogs": 6600,
+    "profit": 2190
+  },
+  {
+    "period": 2,
+    "store": "S4",
+    "category": "Бакалея",
+    "rows": 2,
+    "revenue": 35650,
+    "cogs": 24611,
+    "profit": 11039
+  }
+]

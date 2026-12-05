@@ -1,0 +1,56 @@
+[
+  {
+    "id": "app01",
+    "path": "modules/BAZA_Math_3.0.html",
+    "sha256": "ed14db29a6fed763f111d8931dcb7f2af576a9819b8ddd01e1c9a240ff0331a1",
+    "topics": 85
+  },
+  {
+    "id": "app02",
+    "path": "modules/BAZA_Excel_3.0.html",
+    "sha256": "fd6447c3e1b1c4db358ead9ebe3e6c91148f895fc33817e40b801b9d8f4d9926",
+    "topics": 126
+  },
+  {
+    "id": "app03",
+    "path": "modules/BAZA_SQL_3.0_D2D4_RC.html",
+    "sha256": "0a4aee3ee9bce9cae432c12e74c0844768b0281ef5a04c49f8aa070306bd247b",
+    "topics": 86
+  },
+  {
+    "id": "app04",
+    "path": "modules/BAZA_Stats_Python_3.0.html",
+    "sha256": "f943699b774a9926d0e177a100d941feac7663f3440c4b7516500b9ab5f36402",
+    "topics": 110
+  },
+  {
+    "id": "app05",
+    "path": "modules/BAZA_Power_BI_DAX_3.0.html",
+    "sha256": "68ce0e24201eff2db2e239119e533de79b3a1f1ef45fd2c701b3f4220df6ac63",
+    "topics": 86
+  },
+  {
+    "id": "app06",
+    "path": "modules/BAZA_Professional_Analytics_3.0.html",
+    "sha256": "02e0f6b88e543ad159a228d42fe99276f5b4af38c814334088c3fd2cea4baf31",
+    "topics": 98
+  },
+  {
+    "id": "d2d4",
+    "path": "modules/BAZA_D2D4_Practicum.html",
+    "sha256": "047df614010cbed633b9004d79ad3b3e9c4d636cdac211bdc5b18c4f2c26dec0",
+    "topics": 0
+  },
+  {
+    "id": "retail",
+    "path": "modules/BAZA_D2D4_Professional_Cases.html",
+    "sha256": "9a11cfdd89ec7a5c516abe673b242dfeb0974b2379a264a40c7bbff634dd1c0f",
+    "topics": 0
+  },
+  {
+    "id": "exam",
+    "path": "modules/BAZA_D2D4_Attestation.html",
+    "sha256": "af8cb1c7d2b8696526cfe7996a37f31622de28214b7cb7de694546b6010897b2",
+    "topics": 0
+  }
+]
