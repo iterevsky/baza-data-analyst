@@ -17802,3 +17802,96 @@ CREATE VIEW sale_items AS SELECT sale_line_id AS sale_item_id, sale_id, product_
 CREATE VIEW inventory AS SELECT store_id, product_id, snapshot_date, stock_qty, unit_cost, stock_value FROM fact_inventory_snapshot;
 CREATE VIEW stock_movements AS SELECT movement_id, store_id, product_id, movement_date, movement_type, quantity_change AS quantity FROM fact_stock_movement;
 CREATE VIEW plans AS SELECT store_id, to_char(plan_month,'YYYY-MM') AS plan_month, SUM(plan_net_sales) AS revenue_plan, SUM(plan_units) AS units_plan, SUM(plan_gross_profit) AS gross_profit_plan FROM fact_plan GROUP BY store_id, plan_month;
+-- Small, persistent lesson examples.
+CREATE VIEW demo_orders (id, store, day, amount) AS VALUES
+  (1, 'А', '2025-01-01', 150),
+  (2, 'А', '2025-01-02', 100),
+  (3, 'Б', '2025-01-01', 150),
+  (4, 'Б', '2025-01-04', 80);
+CREATE VIEW demo_products (id, name, price, category) AS VALUES
+  (1, 'Молоко', 60, 1),
+  (2, 'Хлеб', 40, 1),
+  (3, 'Чай', 100, 2),
+  (4, 'Морс', 80, 2);
+CREATE VIEW demo_calls (id, channel, status, hours) AS VALUES
+  (1, 'Чат', 'Закрыто', 0),
+  (2, 'Чат', 'Открыто', 6),
+  (3, 'Телефон', 'Открыто', NULL),
+  (4, 'Телефон', 'Закрыто', 2);
+CREATE VIEW demo_raw (id, txt) AS VALUES
+  (1, ' 12 '),
+  (2, '12x'),
+  (3, ''),
+  (4, NULL);
+CREATE VIEW demo_items (item, order_id, product_id, qty, price) AS VALUES
+  (1, 1, 2, 2, 40),
+  (2, 1, 1, 1, 70),
+  (3, 2, 3, 1, 90),
+  (4, 3, 4, 2, 75);
+CREATE VIEW demo_versions (id, version, amount) AS VALUES
+  (1, 1, 100),
+  (1, 2, 110),
+  (1, 2, 110),
+  (1, 2, 120),
+  (2, 1, 80);
+CREATE VIEW demo_plan (store, month, rub) AS VALUES
+  ('А', '2025-01', 100),
+  ('А', '2025-02', 150),
+  ('Б', '2025-01', 200);
+CREATE VIEW demo_actual (store, month, rub) AS VALUES
+  ('А', '2025-01', 120),
+  ('А', '2025-02', 140),
+  ('В', '2025-01', 50);
+CREATE VIEW demo_categories (id, label) AS VALUES
+  (1, 'Бакалея'),
+  (2, 'Напитки');
+CREATE VIEW demo_banned (order_id) AS VALUES
+  (1),
+  (NULL);
+CREATE VIEW demo_events (id, ts) AS VALUES
+  (1, '2025-01-01 00:00:00'),
+  (2, '2025-01-31 23:59:59'),
+  (3, '2025-02-01 00:00:00');
+CREATE VIEW demo_calendar (day) AS VALUES
+  ('2025-01-01'),
+  ('2025-01-02'),
+  ('2025-01-03'),
+  ('2025-01-04');
+CREATE VIEW demo_sales (day, product_id) AS VALUES
+  ('2025-01-02', 1),
+  ('2025-01-03', 1);
+CREATE VIEW demo_history (product_id, valid_from, valid_to, price) AS VALUES
+  (1, '2025-01-01', '2025-01-03', 60),
+  (1, '2025-01-03', NULL, 70);
+CREATE VIEW demo_daily (day, rub) AS VALUES
+  ('2025-01-01', 100),
+  ('2025-01-02', 100),
+  ('2025-01-03', 200),
+  ('2025-02-01', 120),
+  ('2025-02-02', 120);
+CREATE VIEW demo_returns (sale_day, return_day, refund) AS VALUES
+  ('2025-01-30', '2025-02-02', 80),
+  ('2025-02-01', '2025-02-03', 30);
+CREATE VIEW demo_series (day, rub) AS VALUES
+  (1, 100),
+  (2, 200),
+  (3, 150),
+  (4, 250);
+CREATE VIEW demo_finance (id, rub, cost) AS VALUES
+  (1, 800, 600),
+  (2, 150, 60),
+  (3, 50, 45);
+CREATE VIEW demo_promo_sales (promo, qty, rub) AS VALUES
+  ('Да', 20, 1600),
+  ('Нет', 10, 1000);
+CREATE VIEW demo_receipts (id, customer) AS VALUES
+  (1, 'К1'),
+  (2, 'К1'),
+  (3, 'К2'),
+  (4, NULL);
+CREATE VIEW demo_stock (day, value) AS VALUES
+  ('2025-05-31', 100),
+  ('2025-06-30', 200);
+CREATE VIEW demo_months (month, qty, rub) AS VALUES
+  ('Май', 10, 1000),
+  ('Июнь', 8, 880);
