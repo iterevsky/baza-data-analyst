@@ -2,37 +2,37 @@
   {
     "id": "app01",
     "path": "modules/BAZA_Math_3.0.html",
-    "sha256": "ed14db29a6fed763f111d8931dcb7f2af576a9819b8ddd01e1c9a240ff0331a1",
+    "sha256": "52d1bf8c11d3ee0fed307f70e18fef7b708ae76a9feb78a2e0a333e69dd36b86",
     "topics": 85
   },
   {
     "id": "app02",
     "path": "modules/BAZA_Excel_3.0.html",
-    "sha256": "fd6447c3e1b1c4db358ead9ebe3e6c91148f895fc33817e40b801b9d8f4d9926",
+    "sha256": "f4b77b0243d402b6581265fc80ba0ebac4344fdf54a97c0b2cf307aa96cbe020",
     "topics": 126
   },
   {
     "id": "app03",
     "path": "modules/BAZA_SQL_3.0_D2D4_RC.html",
-    "sha256": "0a4aee3ee9bce9cae432c12e74c0844768b0281ef5a04c49f8aa070306bd247b",
+    "sha256": "49a1f365bba967badc92b5abed60cf390f53dcfa45eccb8b32870b89065dfd41",
     "topics": 86
   },
   {
     "id": "app04",
     "path": "modules/BAZA_Stats_Python_3.0.html",
-    "sha256": "f943699b774a9926d0e177a100d941feac7663f3440c4b7516500b9ab5f36402",
+    "sha256": "a000f8028c43f262fea653e56d221bc45322e5cdbc2190a1c4e6915b57cdce72",
     "topics": 110
   },
   {
     "id": "app05",
     "path": "modules/BAZA_Power_BI_DAX_3.0.html",
-    "sha256": "68ce0e24201eff2db2e239119e533de79b3a1f1ef45fd2c701b3f4220df6ac63",
+    "sha256": "b5b01b04b49113a0ba8db1222104374f16f26f087b553ae6225ef73905b8ee45",
     "topics": 86
   },
   {
     "id": "app06",
     "path": "modules/BAZA_Professional_Analytics_3.0.html",
-    "sha256": "02e0f6b88e543ad159a228d42fe99276f5b4af38c814334088c3fd2cea4baf31",
+    "sha256": "3ef570c1be3c4ecad64d5117e969705f8fe52a9797ba7ac31d00709166a63158",
     "topics": 98
   },
   {
